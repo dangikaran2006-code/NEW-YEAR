@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neha Didi ❤️ | Happy New Year 2027 Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="lavender-aurora" aria-hidden="true"></div>
+
+  <!-- 0. PRE-MIDNIGHT: ORIGINAL COUNTDOWN LANDING PAGE -->
+  <section class="lock-countdown-screen original-lock-screen" id="lock-countdown-screen" aria-label="New Year 2027 Countdown">
+    <div class="cinema-stars" id="lock-stars" aria-hidden="true"></div>
+    <div class="floating-tiny-hearts" id="floating-tiny-hearts" aria-hidden="true"></div>
+    <div class="cinema-flash-overlay" aria-hidden="true"></div>
+
+    <div class="original-lock-center">
+      <!-- Top Circular Monogram -->
+      <div class="monogram-circle" aria-label="Neha and Karan">
+        <span>N</span><span class="mono-heart">♥</span><span>K</span>
+      </div>
+
+      <!-- Top Pill Badge -->
+      <div class="unlock-pill-badge" id="lock-kicker">
+        ✨ UNLOCKS JAN 1, 2027 • 12:00 AM IST ✨
+      </div>
+
+      <!-- Main Editorial Serif Heading -->
+      <h1 class="original-lock-heading" id="lock-waiting-title">
+        Something Special Is Coming,<br />
+        <span class="rose-tint">Neha Didi</span> ❤️
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="original-lock-sub" id="lock-sub">
+        Happy New Year 2027 — Made with love by Karan.<br />
+        Opens automatically the exact second the clock strikes midnight.
+      </p>
+
+      <!-- 4 Rounded Square Glass Countdown Cards -->
+      <div class="original-timer-row" id="lock-countdown-grid" aria-label="2027 Countdown">
+        <div class="original-timer-card">
+          <span class="original-timer-num" id="lock-days">00</span>
+          <span class="original-timer-label">DAYS</span>
+        </div>
+        <div class="original-timer-card">
+          <span class="original-timer-num" id="lock-hours">00</span>
+          <span class="original-timer-label">HOURS</span>
+        </div>
+        <div class="original-timer-card">
+          <span class="original-timer-num" id="lock-minutes">00</span>
+          <span class="original-timer-label">MINS</span>
+        </div>
+        <div class="original-timer-card">
+          <span class="original-timer-num" id="lock-seconds">00</span>
+          <span class="original-timer-label">SECS</span>
+        </div>
+      </div>
+
+      <!-- Live IST Now Clock -->
+      <p class="ist-now-line" id="ist-now-line">
+        <span class="ist-dot">•</span> IST Now: <span id="ist-now-value">--</span>
+      </p>
+
+      <!-- Two Centered Action Buttons -->
+      <div class="original-lock-actions" id="original-lock-actions">
+        <button type="button" class="btn-warm-pill" id="lock-music-btn" aria-pressed="false">
+          🎵 <span id="lock-music-text">Enable Midnight Sound</span>
+        </button>
+        <button type="button" class="btn-glass-pill" id="lock-preview-fw-btn">
+          Preview Fireworks 🎆
+        </button>
+      </div>
+
+      <!-- Bottom Italic Tagline -->
+      <p class="original-bottom-note" id="original-bottom-note">
+        Stay right here until midnight... it's worth every second. 💗
+      </p>
+
+      <!-- Midnight Reveal -->
+      <div class="lock-midnight-reveal" id="lock-midnight-reveal" hidden>
+        <h2 class="original-reveal-title">
+          Happy New Year 2027,<br />
+          <span class="rose-tint">Neha Didi ❤️</span>
+        </h2>
+        <p class="original-lock-sub">Made with love by Karan — unlocking your surprise...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. OPENING SCREEN (UNLOCKED AFTER MIDNIGHT) -->
+  <section class="opening-screen" id="opening-screen" aria-label="Opening Screen" hidden>
+    <div class="opening-card">
+      <div class="opening-badge">🚨 INCOMING SIBLING ALERT // 2027 🚨</div>
+      <div class="opening-crown" aria-hidden="true">👑</div>
+      <h1 class="opening-title opening-warning-title">
+        WARNING! <span class="gold-shimmer">Neha Didi</span>, your annoying little brother has prepared something for
+        you! 😂❤️
+      </h1>
+      <p class="opening-typing" id="opening-typing"></p>
+      <button type="button" class="btn-royal btn-launch" id="open-surprise-btn">
+        <span>OPEN YOUR SURPRISE</span> 🎁
+      </button>
+      <p class="opening-hint">From Karan • No password, no escape — just pure sibling fun &amp; love!</p>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE SHELL -->
+  <div class="app-shell" id="app-shell" hidden>
+    <header class="hud-header">
+      <div class="hud-container">
+        <div class="hud-brand">
+          <span class="hud-crown">👑</span>
+          <div>
+            <div class="hud-title">NEHA DIDI • 2027</div>
+            <div class="hud-subtitle">By Annoying Little Brother Karan 😂❤️</div>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat-pill">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="hud-xp">0</span>
+          </div>
+          <div class="hud-stat-pill">
+            <span class="stat-label">BADGES</span>
+            <span class="stat-value" id="hud-badges">0 / 4</span>
+          </div>
+        </div>
+
+        <div class="hud-audio-controls">
+          <button type="button" class="hud-icon-btn active" id="sfx-toggle-btn" aria-pressed="true">
+            🔊 SFX
+          </button>
+          <button type="button" class="hud-icon-btn" id="music-toggle-btn" aria-pressed="false">
+            🎵 <span id="music-status-text">Play Music</span>
+          </button>
+          <label class="volume-pill" aria-label="Music Volume">
+            <span>🎚️</span>
+            <input type="range" class="volume-slider" id="music-volume" min="0" max="1" step="0.05" value="0.65" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Stage Navigation -->
+      <nav class="stage-nav" aria-label="Experience Sections">
+        <button type="button" class="stage-btn active" data-stage="story">
+          <span>📖</span> 1. Our Story
+        </button>
+        <button type="button" class="stage-btn" data-stage="fun">
+          <span>🎮</span> 2. Fun Zone
+        </button>
+        <button type="button" class="stage-btn" data-stage="surprise">
+          <span>🎁</span> 3. Surprise Zone
+        </button>
+        <button type="button" class="stage-btn" data-stage="emotional">
+          <span>❤️</span> 4. Emotional Finale
+        </button>
+        <button type="button" class="stage-btn" data-stage="countdown">
+          <span>🎆</span> 5. New Year 2027
+        </button>
+      </nav>
+    </header>
+
+    <main class="stage-viewport">
+      <!-- STAGE 1: STORY CHAPTERS -->
+      <section class="stage-panel active" id="stage-story">
+        <div class="stage-head">
+          <span class="stage-kicker">SIBLING CHRONICLES // 4 CHAPTERS</span>
+          <h2>Our <span class="gold-shimmer">Story Together</span></h2>
+          <p>Funny teasing, sibling fights, secret care, and memories that make us unstoppable.</p>
+        </div>
+
+        <div class="story-shell glass-panel">
+          <div class="story-chapter-pills" id="story-chapter-pills"></div>
+          <div class="story-stage-card" id="story-stage-card"></div>
+          <div class="story-nav-row">
+            <button type="button" class="btn-ghost-royal" id="story-prev-btn">← Previous</button>
+            <span class="story-counter" id="story-counter">Chapter 1 of 4</span>
+            <button type="button" class="btn-royal btn-sm" id="story-next-btn">Next Chapter →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: FUN ZONE -->
+      <section class="stage-panel" id="stage-fun">
+        <div class="stage-head">
+          <span class="stage-kicker">FUN ZONE // SCORE POINTS &amp; WIN REWARDS</span>
+          <h2>Sibling <span class="gold-shimmer">Fun Arena</span></h2>
+          <p>Play all four interactive challenges to rack up points and unlock hilarious messages!</p>
+        </div>
+
+        <div class="arcade-tabs" role="tablist">
+          <button type="button" class="arcade-tab active" data-game="quiz">🧠 Didi vs Brother Quiz</button>
+          <button type="button" class="arcade-tab" data-game="roast">🔥 Funny Roast Challenge</button>
+          <button type="button" class="arcade-tab" data-game="boss">👑 Who Is The Real Boss?</button>
+          <button type="button" class="arcade-tab" data-game="dare">🎲 Funny Challenge Generator</button>
+        </div>
+
+        <!-- Game 1: Didi vs Brother Quiz -->
+        <div class="arcade-box active glass-panel" id="game-quiz">
+          <div class="arcade-box-head">
+            <h3>🧠 Didi vs Brother Quiz</h3>
+            <span class="arcade-badge" id="quiz-progress">Q1 / 5</span>
+          </div>
+          <div id="quiz-body"></div>
+        </div>
+
+        <!-- Game 2: Funny Roast Challenge -->
+        <div class="arcade-box glass-panel" id="game-roast">
+          <div class="arcade-box-head">
+            <h3>🔥 Funny Roast Challenge</h3>
+            <span class="arcade-badge" id="roast-score-badge">Roasts: 0 / 4</span>
+          </div>
+          <div id="roast-body"></div>
+        </div>
+
+        <!-- Game 3: Who is the real boss? -->
+        <div class="arcade-box glass-panel" id="game-boss">
+          <div class="arcade-box-head">
+            <h3>👑 Who Is The Real Boss?</h3>
+            <span class="arcade-badge" id="boss-progress">Round 1 / 4</span>
+          </div>
+          <div id="boss-body"></div>
+        </div>
+
+        <!-- Game 4: Random Funny Challenge Generator -->
+        <div class="arcade-box glass-panel" id="game-dare">
+          <div class="arcade-box-head">
+            <h3>🎲 Random Funny Challenge Generator</h3>
+            <span class="arcade-badge" id="dare-count-badge">Completed: 0</span>
+          </div>
+          <div class="dare-stage">
+            <div class="dare-card" id="dare-card">
+              <span class="dare-tag">2027 SIBLING DARE</span>
+              <p class="dare-text" id="dare-text">Click "Generate Challenge" to get a hilarious sibling dare!</p>
+            </div>
+            <div class="dare-actions">
+              <button type="button" class="btn-royal btn-sm" id="gen-dare-btn">🎲 Generate Challenge</button>
+              <button type="button" class="btn-ghost-royal btn-sm" id="accept-dare-btn">✅ Challenge Accepted! (+25
+                pts)</button>
+            </div>
+            <div class="reward-banner" id="dare-feedback" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: SURPRISE ZONE -->
+      <section class="stage-panel" id="stage-surprise">
+        <div class="stage-head">
+          <span class="stage-kicker">SURPRISE ZONE // BOXES, NOTES &amp; ENVELOPE</span>
+          <h2>Unlock Your <span class="gold-shimmer">Royal Surprises</span></h2>
+          <p>Open all 3 mystery gift boxes, draw cute sister notes, and unseal Karan's interactive envelope!</p>
+        </div>
+
+        <!-- 3 Animated Mystery Gift Boxes -->
+        <div class="mystery-boxes-grid" id="mystery-boxes-grid">
+          <!-- Populated by js/app.js -->
+        </div>
+
+        <!-- Random Cute Sister Notes + Interactive Envelope -->
+        <div class="surprise-bottom-grid">
+          <div class="cute-notes-panel glass-panel">
+            <h3>💌 Random Cute Sister Notes</h3>
+            <div class="cute-note-box" id="cute-note-box">
+              <p id="cute-note-text"></p>
+            </div>
+            <button type="button" class="btn-royal btn-sm" id="next-cute-note-btn">✨ New Cute Note</button>
+          </div>
+
+          <div class="envelope-panel glass-panel">
+            <h3>✉️ Secret Envelope From Karan</h3>
+            <div class="envelope-wrap" id="envelope-wrap" role="button" tabindex="0" aria-expanded="false">
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket">
+                <span class="envelope-seal">❤️</span>
+                <span class="envelope-label" id="envelope-label">Tap to Open Envelope</span>
+              </div>
+              <div class="envelope-letter" id="envelope-letter">
+                <p>
+                  "Hey Didi! Even when I act like the most annoying brother on earth, you are my favorite
+                  human to annoy and my proudest elder sister. Thank you for always having my back!" — Karan
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: EMOTIONAL FINALE -->
+      <section class="stage-panel" id="stage-emotional">
+        <div class="stage-head">
+          <span class="stage-kicker">FROM YOUR YOUNGER BROTHER'S HEART</span>
+          <h2>A Heartfelt Note <span class="gold-shimmer">For You, Didi</span></h2>
+        </div>
+
+        <div class="karan-letter glass-panel">
+          <div class="letter-heart-icon" aria-hidden="true">❤️</div>
+          <h3>Dear Neha Didi,</h3>
+          <blockquote class="karan-letter-body">
+            "Neha Didi, we may fight, argue and tease each other, but you will always be one of the most
+            special people in my life. Thank you for your care, support and all the little things you do.
+            I may not say it every day, but I am lucky to have you as my sister. Love you, Didi! ❤️"
+          </blockquote>
+          <p class="karan-sign">— Your younger brother, <strong>Karan</strong></p>
+          <div class="emotional-actions">
+            <button type="button" class="btn-royal" id="hug-btn">
+              🤗 Send a Hug to Karan (<span id="hug-count">0</span>)
+            </button>
+            <button type="button" class="btn-ghost-royal" id="go-countdown-btn">
+              🎆 Go to 2027 Countdown →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: CINEMATIC NEW YEAR 2027 COUNTDOWN -->
+      <section class="stage-panel" id="stage-countdown">
+        <div class="cinema-countdown-stage" id="cinema-stage">
+          <div class="cinema-stars" id="cinema-stars" aria-hidden="true"></div>
+          <div class="cinema-sparkles" id="cinema-sparkles" aria-hidden="true"></div>
+          <div class="cinema-flash-overlay" aria-hidden="true"></div>
+
+          <svg class="cinema-skyline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#220b3d" />
+                <stop offset="100%" stop-color="#070210" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#skylineGrad)"
+              d="M0,260 L0,165 L45,165 L45,115 L95,115 L95,155 L130,155 L130,85 L185,85 L185,145 L220,145 L220,120 L275,120 L275,65 L320,65 L320,135 L360,135 L360,95 L425,95 L425,155 L465,155 L465,50 L520,50 L520,130 L565,130 L565,105 L620,105 L620,160 L665,160 L665,75 L730,75 L730,140 L780,140 L780,40 L835,40 L835,125 L885,125 L885,90 L945,90 L945,150 L995,150 L995,60 L1060,60 L1060,135 L1115,135 L1115,100 L1180,100 L1180,160 L1235,160 L1235,70 L1305,70 L1305,145 L1365,145 L1365,110 L1440,110 L1440,260 Z" />
+            <g fill="#ffd166" opacity="0.7">
+              <rect x="145" y="102" width="8" height="10" />
+              <rect x="288" y="82" width="9" height="12" />
+              <rect x="480" y="70" width="9" height="12" />
+              <rect x="795" y="58" width="10" height="14" />
+              <rect x="1012" y="78" width="9" height="12" />
+              <rect x="1252" y="88" width="9" height="12" />
+            </g>
+            <g fill="#ff5fa2" opacity="0.75">
+              <rect x="60" y="132" width="8" height="10" />
+              <rect x="378" y="112" width="8" height="10" />
+              <rect x="682" y="94" width="9" height="12" />
+              <rect x="902" y="108" width="9" height="12" />
+              <rect x="1132" y="118" width="8" height="10" />
+            </g>
+          </svg>
+
+          <div class="cinema-center">
+            <div class="cinema-kicker" id="cinema-kicker">
+              ASIA/KOLKATA (IST) • JAN 1, 2027 • 12:00 AM
+            </div>
+
+            <p class="cinema-teaser" id="celebration-sub">
+              Something magical is coming for you, Neha Didi...
+            </p>
+
+            <div class="cinema-countdown-grid" aria-label="2027 Countdown">
+              <div class="cd-3d-card">
+                <span class="cd-3d-num" id="cd-days">00</span>
+                <span class="cd-3d-label">DAYS</span>
+              </div>
+              <div class="cd-3d-card">
+                <span class="cd-3d-num" id="cd-hours">00</span>
+                <span class="cd-3d-label">HOURS</span>
+              </div>
+              <div class="cd-3d-card">
+                <span class="cd-3d-num" id="cd-minutes">00</span>
+                <span class="cd-3d-label">MINUTES</span>
+              </div>
+              <div class="cd-3d-card">
+                <span class="cd-3d-num" id="cd-seconds">00</span>
+                <span class="cd-3d-label">SECONDS</span>
+              </div>
+            </div>
+
+            <div class="cinema-reveal" id="cinema-reveal">
+              <h2 class="cinema-reveal-title" id="celebration-title">
+                HAPPY NEW YEAR 2027,<br />
+                <span class="gold-shimmer">NEHA DIDI!</span> 👑
+              </h2>
+            </div>
+
+            <div class="finale-btns">
+              <button type="button" class="btn-royal" id="launch-fireworks-btn">🎆 Launch Fireworks</button>
+              <button type="button" class="btn-ghost-royal" id="confetti-shower-btn">🎉 Confetti Shower</button>
+              <button type="button" class="btn-ghost-royal" id="preview-10s-btn">⏱️ Preview Last 10s</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
